@@ -1,3 +1,6 @@
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -18,19 +21,38 @@ public class HotelReservationSystem {
     }
 
     public String findCheapestHotel(String dateRange) {
-        // Parse the dates. Input is like "10Sep2020, 11Sep2020"
-        String[] dates = dateRange.split(",");
-        int numberOfDays = dates.length;
+        String[] dates = dateRange.split(",\\s*");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("ddMMMyyyy");
 
-        Hotel cheapestHotel = hotels.stream()
-                .min(Comparator.comparingInt(hotel -> hotel.getWeekdayRegularRate() * numberOfDays))
-                .orElse(null);
+        long minRate = Long.MAX_VALUE;
+        List<String> cheapestHotels = new ArrayList<>();
 
-        if (cheapestHotel != null) {
-            int totalRates = cheapestHotel.getWeekdayRegularRate() * numberOfDays;
-            return cheapestHotel.getName() + ", Total Rates: $" + totalRates;
+        for (Hotel hotel : hotels) {
+            long totalRate = 0;
+            for (String dateStr : dates) {
+                String cleanDate = dateStr.replaceAll("\\(.*?\\)", "").trim();
+                LocalDate date = LocalDate.parse(cleanDate, formatter);
+                DayOfWeek dayOfWeek = date.getDayOfWeek();
+                if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
+                    totalRate += hotel.getWeekendRegularRate();
+                } else {
+                    totalRate += hotel.getWeekdayRegularRate();
+                }
+            }
+
+            if (totalRate < minRate) {
+                minRate = totalRate;
+                cheapestHotels.clear();
+                cheapestHotels.add(hotel.getName());
+            } else if (totalRate == minRate) {
+                cheapestHotels.add(hotel.getName());
+            }
         }
 
-        return "No hotels available";
+        if (cheapestHotels.isEmpty()) {
+            return "No hotels available";
+        }
+
+        return String.join(" and ", cheapestHotels) + ", Total Rates: $" + minRate;
     }
 }
