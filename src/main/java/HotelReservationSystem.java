@@ -23,11 +23,11 @@ public class HotelReservationSystem {
         int numberOfDays = dates.length;
 
         Hotel cheapestHotel = hotels.stream()
-                .min(Comparator.comparingInt(hotel -> hotel.getRegularRate() * numberOfDays))
+                .min(Comparator.comparingInt(hotel -> hotel.getWeekdayRegularRate() * numberOfDays))
                 .orElse(null);
 
         if (cheapestHotel != null) {
-            int totalRates = cheapestHotel.getRegularRate() * numberOfDays;
+            int totalRates = cheapestHotel.getWeekdayRegularRate() * numberOfDays;
             return cheapestHotel.getName() + ", Total Rates: $" + totalRates;
         }
 

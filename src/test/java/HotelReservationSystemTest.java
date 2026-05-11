@@ -12,7 +12,7 @@ public class HotelReservationSystemTest {
 
     @Test
     void givenHotel_WhenAdded_ShouldReturnTrue() {
-        Hotel lakewood = new Hotel("Lakewood", 110);
+        Hotel lakewood = new Hotel("Lakewood", 110, 90);
         hotelReservationSystem.addHotel(lakewood);
         assertEquals(1, hotelReservationSystem.getHotels().size());
         assertEquals("Lakewood", hotelReservationSystem.getHotels().get(0).getName());
@@ -20,9 +20,9 @@ public class HotelReservationSystemTest {
 
     @Test
     void givenDateRange_WhenSearched_ShouldReturnCheapestHotel() {
-        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110));
-        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 160));
-        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220));
+        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90));
+        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50));
+        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150));
 
         String result = hotelReservationSystem.findCheapestHotel("10Sep2020, 11Sep2020");
         assertEquals("Lakewood, Total Rates: $220", result);
