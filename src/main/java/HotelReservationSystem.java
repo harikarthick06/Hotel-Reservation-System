@@ -66,11 +66,7 @@ public class HotelReservationSystem {
         String[] dates = parts[1].split(",\\s*");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("ddMMMyyyy");
 
-        long minRate = Long.MAX_VALUE;
-        int maxRating = -1;
-        Hotel bestHotel = null;
-
-        for (Hotel hotel : hotels) {
+        java.util.function.ToLongFunction<Hotel> calculateRate = hotel -> {
             long totalRate = 0;
             for (String dateStr : dates) {
                 String cleanDate = dateStr.replaceAll("\\(.*?\\)", "").trim();
@@ -83,24 +79,19 @@ public class HotelReservationSystem {
                     totalRate += isWeekend ? hotel.getWeekendRegularRate() : hotel.getWeekdayRegularRate();
                 }
             }
+            return totalRate;
+        };
 
-            if (totalRate < minRate) {
-                minRate = totalRate;
-                maxRating = hotel.getRating();
-                bestHotel = hotel;
-            } else if (totalRate == minRate) {
-                if (hotel.getRating() > maxRating) {
-                    maxRating = hotel.getRating();
-                    bestHotel = hotel;
-                }
-            }
-        }
+        Hotel bestHotel = hotels.stream()
+                .min(Comparator.comparingLong(calculateRate::applyAsLong)
+                        .thenComparing(Comparator.comparingInt(Hotel::getRating).reversed()))
+                .orElse(null);
 
         if (bestHotel == null) {
             return "No hotels available";
         }
 
-        return bestHotel.getName() + ", Rating: " + bestHotel.getRating() + " and Total Rates: $" + minRate;
+        return bestHotel.getName() + ", Rating: " + bestHotel.getRating() + " and Total Rates: $" + calculateRate.applyAsLong(bestHotel);
     }
 
     public String findBestRatedHotel(String dateRange) {
