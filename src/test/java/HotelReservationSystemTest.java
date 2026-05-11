@@ -37,4 +37,14 @@ public class HotelReservationSystemTest {
         String result = hotelReservationSystem.findCheapestHotel("11Sep2020, 12Sep2020");
         assertTrue(result.contains("Lakewood") && result.contains("Bridgewood") && result.contains("Total Rates: $200"));
     }
+
+    @Test
+    void givenDateRange_WhenSearchedForCheapestBestRated_ShouldReturnBridgewood() {
+        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 3));
+        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 4));
+        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 5));
+
+        String result = hotelReservationSystem.findCheapestBestRatedHotel("11Sep2020, 12Sep2020");
+        assertEquals("Bridgewood, Rating: 4 and Total Rates: $200", result);
+    }
 }
