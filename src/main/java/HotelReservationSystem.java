@@ -95,4 +95,37 @@ public class HotelReservationSystem {
 
         return bestHotel.getName() + ", Rating: " + bestHotel.getRating() + " and Total Rates: $" + minRate;
     }
+
+    public String findBestRatedHotel(String dateRange) {
+        String[] dates = dateRange.split(",\\s*");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("ddMMMyyyy");
+
+        int maxRating = -1;
+        Hotel bestHotel = null;
+
+        for (Hotel hotel : hotels) {
+            if (hotel.getRating() > maxRating) {
+                maxRating = hotel.getRating();
+                bestHotel = hotel;
+            }
+        }
+
+        if (bestHotel == null) {
+            return "No hotels available";
+        }
+
+        long totalRate = 0;
+        for (String dateStr : dates) {
+            String cleanDate = dateStr.replaceAll("\\(.*?\\)", "").trim();
+            LocalDate date = LocalDate.parse(cleanDate, formatter);
+            DayOfWeek dayOfWeek = date.getDayOfWeek();
+            if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
+                totalRate += bestHotel.getWeekendRegularRate();
+            } else {
+                totalRate += bestHotel.getWeekdayRegularRate();
+            }
+        }
+
+        return bestHotel.getName() + " & Total Rates $" + totalRate;
+    }
 }
