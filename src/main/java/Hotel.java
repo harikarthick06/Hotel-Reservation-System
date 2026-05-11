@@ -2,12 +2,16 @@ public class Hotel {
     private String name;
     private int weekdayRegularRate;
     private int weekendRegularRate;
+    private int weekdayRewardRate;
+    private int weekendRewardRate;
     private int rating;
 
-    public Hotel(String name, int weekdayRegularRate, int weekendRegularRate, int rating) {
+    public Hotel(String name, int weekdayRegularRate, int weekendRegularRate, int weekdayRewardRate, int weekendRewardRate, int rating) {
         this.name = name;
         this.weekdayRegularRate = weekdayRegularRate;
         this.weekendRegularRate = weekendRegularRate;
+        this.weekdayRewardRate = weekdayRewardRate;
+        this.weekendRewardRate = weekendRewardRate;
         this.rating = rating;
     }
 
@@ -41,5 +45,21 @@ public class Hotel {
 
     public void setRating(int rating) {
         this.rating = rating;
+    }
+
+    public int getWeekdayRewardRate() {
+        return weekdayRewardRate;
+    }
+
+    public void setWeekdayRewardRate(int weekdayRewardRate) {
+        this.weekdayRewardRate = weekdayRewardRate;
+    }
+
+    public int getWeekendRewardRate() {
+        return weekendRewardRate;
+    }
+
+    public void setWeekendRewardRate(int weekendRewardRate) {
+        this.weekendRewardRate = weekendRewardRate;
     }
 }

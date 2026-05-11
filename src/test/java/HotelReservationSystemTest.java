@@ -12,7 +12,7 @@ public class HotelReservationSystemTest {
 
     @Test
     void givenHotel_WhenAdded_ShouldReturnTrue() {
-        Hotel lakewood = new Hotel("Lakewood", 110, 90, 3);
+        Hotel lakewood = new Hotel("Lakewood", 110, 90, 80, 80, 3);
         hotelReservationSystem.addHotel(lakewood);
         assertEquals(1, hotelReservationSystem.getHotels().size());
         assertEquals("Lakewood", hotelReservationSystem.getHotels().get(0).getName());
@@ -20,9 +20,9 @@ public class HotelReservationSystemTest {
 
     @Test
     void givenDateRange_WhenSearched_ShouldReturnCheapestHotel() {
-        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 3));
-        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 4));
-        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 5));
+        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 80, 80, 3));
+        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 110, 50, 4));
+        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 100, 40, 5));
 
         String result = hotelReservationSystem.findCheapestHotel("10Sep2020, 11Sep2020");
         assertEquals("Lakewood, Total Rates: $220", result);
@@ -30,9 +30,9 @@ public class HotelReservationSystemTest {
 
     @Test
     void givenDateRangeWithWeekend_WhenSearched_ShouldReturnCheapestHotels() {
-        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 3));
-        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 4));
-        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 5));
+        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 80, 80, 3));
+        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 110, 50, 4));
+        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 100, 40, 5));
 
         String result = hotelReservationSystem.findCheapestHotel("11Sep2020, 12Sep2020");
         assertTrue(result.contains("Lakewood") && result.contains("Bridgewood") && result.contains("Total Rates: $200"));
@@ -40,9 +40,9 @@ public class HotelReservationSystemTest {
 
     @Test
     void givenDateRange_WhenSearchedForCheapestBestRated_ShouldReturnBridgewood() {
-        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 3));
-        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 4));
-        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 5));
+        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 80, 80, 3));
+        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 110, 50, 4));
+        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 100, 40, 5));
 
         String result = hotelReservationSystem.findCheapestBestRatedHotel("11Sep2020, 12Sep2020");
         assertEquals("Bridgewood, Rating: 4 and Total Rates: $200", result);
@@ -50,9 +50,9 @@ public class HotelReservationSystemTest {
 
     @Test
     void givenDateRange_WhenSearchedForBestRated_ShouldReturnRidgewood() {
-        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 3));
-        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 4));
-        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 5));
+        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 80, 80, 3));
+        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 110, 50, 4));
+        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 100, 40, 5));
 
         String result = hotelReservationSystem.findBestRatedHotel("11Sep2020, 12Sep2020");
         assertEquals("Ridgewood & Total Rates $370", result);
