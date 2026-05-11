@@ -44,8 +44,25 @@ public class HotelReservationSystemTest {
         hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 110, 50, 4));
         hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 100, 40, 5));
 
-        String result = hotelReservationSystem.findCheapestBestRatedHotel("11Sep2020, 12Sep2020");
+        String result = hotelReservationSystem.findCheapestBestRatedHotel("Regular: 11Sep2020, 12Sep2020");
         assertEquals("Bridgewood, Rating: 4 and Total Rates: $200", result);
+    }
+
+    @Test
+    void givenDateRangeForRewardCustomer_WhenSearchedForCheapestBestRated_ShouldReturnRidgewood() {
+        hotelReservationSystem.addHotel(new Hotel("Lakewood", 110, 90, 80, 80, 3));
+        hotelReservationSystem.addHotel(new Hotel("Bridgewood", 150, 50, 110, 50, 4));
+        hotelReservationSystem.addHotel(new Hotel("Ridgewood", 220, 150, 100, 40, 5));
+
+        String result = hotelReservationSystem.findCheapestBestRatedHotel("Reward: 11Sep2020, 12Sep2020");
+        assertEquals("Ridgewood, Rating: 5 and Total Rates: $140", result);
+    }
+
+    @Test
+    void givenInvalidDateRangeFormat_WhenSearched_ShouldThrowException() {
+        assertThrows(InvalidHotelInputException.class, () -> {
+            hotelReservationSystem.findCheapestBestRatedHotel("InvalidFormat");
+        });
     }
 
     @Test

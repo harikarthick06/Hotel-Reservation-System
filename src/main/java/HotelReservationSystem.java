@@ -56,8 +56,14 @@ public class HotelReservationSystem {
         return String.join(" and ", cheapestHotels) + ", Total Rates: $" + minRate;
     }
 
-    public String findCheapestBestRatedHotel(String dateRange) {
-        String[] dates = dateRange.split(",\\s*");
+    public String findCheapestBestRatedHotel(String input) {
+        if (input == null || !input.matches("^(Regular|Reward):\\s*(\\d{2}[A-Za-z]{3}\\d{4}.*?)(,\\s*\\d{2}[A-Za-z]{3}\\d{4}.*?)*$")) {
+            throw new InvalidHotelInputException("Invalid Input Format");
+        }
+
+        String[] parts = input.split(":");
+        CustomerType customerType = CustomerType.valueOf(parts[0].trim().toUpperCase());
+        String[] dates = parts[1].split(",\\s*");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("ddMMMyyyy");
 
         long minRate = Long.MAX_VALUE;
@@ -70,10 +76,11 @@ public class HotelReservationSystem {
                 String cleanDate = dateStr.replaceAll("\\(.*?\\)", "").trim();
                 LocalDate date = LocalDate.parse(cleanDate, formatter);
                 DayOfWeek dayOfWeek = date.getDayOfWeek();
-                if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
-                    totalRate += hotel.getWeekendRegularRate();
+                boolean isWeekend = (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY);
+                if (customerType == CustomerType.REWARD) {
+                    totalRate += isWeekend ? hotel.getWeekendRewardRate() : hotel.getWeekdayRewardRate();
                 } else {
-                    totalRate += hotel.getWeekdayRegularRate();
+                    totalRate += isWeekend ? hotel.getWeekendRegularRate() : hotel.getWeekdayRegularRate();
                 }
             }
 
